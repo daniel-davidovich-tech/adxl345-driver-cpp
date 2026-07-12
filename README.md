@@ -1,21 +1,49 @@
-# ADXL345
-This is a full-featured driver library for the popular
-[ADXL345 Accelerometer](https://www.analog.com/en/products/adxl345.html).
+# ADXL345 C++ Driver
 
-It is implemented for STM32 MCUs but could be easily ported to other platforms
-like Arduino by just rewriting a few platform-specific functions.
+A C++ embedded driver library for the [ADXL345 accelerometer](https://www.analog.com/en/products/adxl345.html).
 
-## Structure
-The abstract base class ADXL345 represents an interface for changing the settings
-of the ADXL345 and reading out its measurement data.
-Most methods return type StatusType, it should be checked if it is zero (success) or non-zero (failure).
+The library provides an interface for configuring the sensor and retrieving acceleration data via SPI or I2C. It is currently implemented for STM32 MCUs but is designed to be portable to other embedded platforms.
+More details about ADXL345 and its registers can be found in the official [ADXL345 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf).
 
-The derived classes ADXL345_I2C and ADXL345_SPI implement the private register IO methods ```_ReadFrom()``` and ```_WriteTo()``` for the respective protocol. 
+## Features
 
-For more information on the specific registers you can have a look at the
-[datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf).
+- Full configuration support for the ADXL345
+- SPI and I2C communication support
+- Object-oriented C++ interface
+- No dynamic memory allocation
+- No exceptions required
+- Designed for embedded systems and resource-constrained MCUs
 
-## Code Example
+## Architecture
+
+The driver is separated into a device layer and a communication layer.
+
+The base class `ADXL345` implements the sensor functionality, including:
+- device identification
+- measurement configuration
+- data acquisition
+- sensor settings
+
+The communication layer is implemented by derived classes:
+
+- `ADXL345_I2C` - I²C communication
+- `ADXL345_SPI` - SPI communication
+
+These classes provide the platform-specific register access functions:
+- `_ReadFrom()`
+- `_WriteTo()`
+
+Porting the driver to another platform mainly requires implementing these communication functions for the target hardware.
+
+## Error Handling
+
+Most public methods return a `StatusType` value.
+
+A return value of:
+- `0` indicates success
+- non-zero values indicate an error condition
+
+## Code Example for the STM32
 ```cpp
 #include "main.h"
 #include <cstring>
